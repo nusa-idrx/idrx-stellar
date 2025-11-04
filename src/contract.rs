@@ -112,6 +112,33 @@ impl IDRX {
         access_control::grant_role_no_auth(e, &admin, &blacklister, &Symbol::new(e, "blacklister"));
     }
 
+    /// Initializes the contract with a single `owner` assigned to all roles.
+    ///
+    /// This convenience initializer reduces deployment arguments to one.
+    /// The provided `owner` will become the `admin`, `pauser`, `minter`,
+    /// `upgrader`, and `blacklister`.
+    pub fn __constructor_owner(e: &Env, owner: Address) {
+        // The owner must authorize being assigned to critical roles
+        owner.require_auth();
+
+        // Set token metadata: decimals=2, name="IDRX", symbol="IDRX"
+        Base::set_metadata(
+            e,
+            2,
+            String::from_str(e, "IDRX"),
+            String::from_str(e, "IDRX"),
+        );
+
+        // Initialize access control with provided owner as admin
+        access_control::set_admin(e, &owner);
+
+        // Grant all operational roles to the owner
+        access_control::grant_role_no_auth(e, &owner, &owner, &Symbol::new(e, "pauser"));
+        access_control::grant_role_no_auth(e, &owner, &owner, &Symbol::new(e, "minter"));
+        access_control::grant_role_no_auth(e, &owner, &owner, &Symbol::new(e, "upgrader"));
+        access_control::grant_role_no_auth(e, &owner, &owner, &Symbol::new(e, "blacklister"));
+    }
+
     /// Mints new tokens to a specified account.
     ///
     /// Only addresses with the "minter" role can call this function.
