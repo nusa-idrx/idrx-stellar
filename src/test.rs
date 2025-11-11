@@ -4,7 +4,7 @@ extern crate std;
 use crate::{contract::IDRX, IDRXClient};
 use soroban_sdk::{
     log, symbol_short,
-    testutils::{Address as _, AuthorizedFunction, AuthorizedInvocation, MockAuth, MockAuthInvoke},
+    testutils::{Address as _, AuthorizedFunction, AuthorizedInvocation},
     Address, Env, IntoVal, String,
 };
 
